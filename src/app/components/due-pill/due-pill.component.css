@@ -20,15 +20,31 @@
 /* Category card pill: sized to sit comfortably beside the card title (1.2rem) */
 .pill.large {
   padding: 0.05rem 0.65rem;
-  border-width: 1.5px;
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.25; /* same line height as the card title, so the pill hugs the text */
-}
 
-/* Long wording (e.g. "Overdue by 100 days (Nov 10, 2025)") wraps inside the card instead of spilling out */
-.pill.large {
+  /* Long wording (e.g. "Overdue by 100 days (Nov 10, 2025)") wraps inside the card instead of spilling out */
   max-width: 100%;
   white-space: normal;
   text-align: right;
+}
+
+/*
+ * Centring the text. Text normally sits a little high or low inside its line box, which is
+ * what made the gap above the letters smaller than the gap below. Where the browser supports
+ * it, trim the text box to the real letter height (top of the capitals down to the baseline),
+ * so equal padding above and below really does centre the letters.
+ */
+@supports (text-box: trim-both cap alphabetic) {
+  .pill {
+    text-box: trim-both cap alphabetic;
+    padding-block: 0.39rem;
+  }
+
+  /* at this size the trim leaves the letters a touch high, so nudge them down slightly */
+  .pill.large {
+    padding-top: calc(5px + 0.02em);
+    padding-bottom: calc(5px - 0.02em);
+  }
 }

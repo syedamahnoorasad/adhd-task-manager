@@ -1,0 +1,6 @@
+Tab icon (favicon.svg, favicon.png, favicon.ico)
+
+"Woman singer" emoji (U+1F469 U+200D U+1F3A4) from Noto Emoji by Google.
+https://github.com/googlefonts/noto-emoji
+Licensed under the Apache License, Version 2.0 (images and most resources).
+https://www.apache.org/licenses/LICENSE-2.0
