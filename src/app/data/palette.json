@@ -1,0 +1,14 @@
+[
+  { "name": "coral",     "hex": "#f58b7e" },
+  { "name": "tangerine", "hex": "#f9a95c" },
+  { "name": "sunflower", "hex": "#f8d04f" },
+  { "name": "lime",      "hex": "#b5da6b" },
+  { "name": "mint",      "hex": "#6fd6a8" },
+  { "name": "teal",      "hex": "#55c8c8" },
+  { "name": "sky",       "hex": "#6db3f2" },
+  { "name": "indigo",    "hex": "#8a97f0" },
+  { "name": "violet",    "hex": "#b18cf0" },
+  { "name": "orchid",    "hex": "#e48fe0" },
+  { "name": "rose",      "hex": "#f27ca4" },
+  { "name": "slate",     "hex": "#94a5bd" }
+]

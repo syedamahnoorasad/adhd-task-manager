@@ -1,0 +1,159 @@
+:host {
+  position: relative;
+  display: inline-block;
+}
+
+.new-task-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.4rem;
+  border: 2px solid var(--color-button);
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--color-button);
+  font-family: var(--font-family);
+  font-size: 1rem; /* smaller than the page title (1.5rem) */
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.new-task-button:hover {
+  transform: scale(1.04);
+  background: rgba(231, 169, 238, 0.12);
+}
+
+.new-task-button:focus-visible {
+  outline: 2px solid var(--color-button);
+  outline-offset: 4px;
+}
+
+.plus {
+  font-size: 1.25rem;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+/* The + turns into an x while the panel is open */
+.new-task-button[aria-expanded='true'] .plus {
+  transform: rotate(45deg);
+}
+
+.panel {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  left: 50%;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 22rem;
+  max-width: 90vw;
+  padding: 0.75rem;
+  border: 2px solid var(--color-button);
+  border-radius: 1rem;
+  background: var(--color-background);
+  transform: translateX(-50%);
+  transform-origin: top center;
+  animation: drop-down 0.18s ease-out;
+}
+
+@keyframes drop-down {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-0.5rem) scaleY(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%);
+  }
+}
+
+.field-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.4rem;
+}
+
+.title-field,
+.step-field {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-button);
+  border-radius: 0.6rem;
+  background: transparent;
+  color: var(--color-button);
+  font-family: var(--font-family);
+  font-size: 1rem;
+}
+
+/* Steps sit slightly indented, so they read as belonging to the task above */
+.step-row {
+  margin-left: 1.25rem;
+}
+
+.step-field {
+  font-size: 0.95rem;
+}
+
+.title-field::placeholder,
+.step-field::placeholder {
+  color: var(--color-button);
+  opacity: 0.55;
+}
+
+.title-field:focus,
+.step-field:focus {
+  outline: 2px solid var(--color-button);
+  outline-offset: 1px;
+}
+
+.break-button {
+  align-self: flex-start;
+  padding: 0.25rem 0.6rem;
+  border: 1px dashed var(--color-button);
+  border-radius: 0.6rem;
+  background: transparent;
+  color: var(--color-button);
+  font-family: var(--font-family);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.break-button:hover {
+  background: rgba(231, 169, 238, 0.12);
+}
+
+.break-button:focus-visible {
+  outline: 2px solid var(--color-button);
+  outline-offset: 2px;
+}
+
+.panel-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.save-button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 0.6rem;
+  background: var(--color-button);
+  color: var(--color-background);
+  font-family: var(--font-family);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.save-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.save-button:focus-visible {
+  outline: 2px solid var(--color-button);
+  outline-offset: 2px;
+}

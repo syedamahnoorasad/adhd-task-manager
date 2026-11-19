@@ -1,0 +1,29 @@
+<article class="card" [style.background]="category().color" [style.color]="textColor()">
+  <header class="card-heading">
+    @if (dueLabel()) {
+      <app-due-pill class="card-due" large [text]="dueLabel()" />
+    }
+    <h2 class="card-title">{{ category().title }}</h2>
+  </header>
+
+  <div class="sub-cards" cdkDropList (cdkDropListDropped)="onDrop($event)">
+    @for (item of subCards(); track item.subTask.id) {
+      <app-sub-task-card
+        cdkDrag
+        [subTask]="item.subTask"
+        [background]="item.background"
+        [textColor]="item.textColor"
+        (completed)="subTaskCompleted.emit(item.subTask.id)"
+      />
+    }
+  </div>
+
+  <footer class="card-footer">
+    <button class="done-button" type="button" (click)="completed.emit()">
+      i did it!
+      <svg class="tick-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4.5 12.5l5 5 10-11" />
+      </svg>
+    </button>
+  </footer>
+</article>

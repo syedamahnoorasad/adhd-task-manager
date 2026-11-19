@@ -1,0 +1,19 @@
+<article class="sub-card" [style.background]="background()" [style.color]="textColor()">
+  <div class="sub-top">
+    <p class="sub-text">{{ subTask().text }}</p>
+    <button
+      class="tick-button"
+      type="button"
+      [attr.aria-label]="'done: ' + subTask().text"
+      (click)="completed.emit()"
+    >
+      <svg class="tick-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4.5 12.5l5 5 10-11" />
+      </svg>
+    </button>
+  </div>
+
+  @if (dueLabel()) {
+    <app-due-pill class="sub-due" [text]="dueLabel()" />
+  }
+</article>

@@ -1,0 +1,11 @@
+:root {
+  --color-background: #000000;
+  --color-title: #ffffff; /* baby blue */
+  --color-button: var(--color-title); /* pink, follows the title */
+  --color-card-border: #ffffff;
+  --color-pill-background: #ffffff;
+  --color-pill-border: #ffffff;
+  --color-pill-text: #000000;
+  --font-title: 'Garamound';
+  --font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}

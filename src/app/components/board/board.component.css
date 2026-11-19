@@ -1,0 +1,12 @@
+:host {
+  display: block;
+}
+
+.board {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}

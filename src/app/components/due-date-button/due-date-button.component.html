@@ -1,0 +1,26 @@
+<button
+  class="due-button"
+  type="button"
+  data-tip="due when"
+  [attr.aria-label]="'due when: ' + label() + (shortDate() ? ', currently ' + shortDate() : '')"
+  (click)="openCalendar()"
+>
+  <svg class="calendar-icon" viewBox="0 0 24 24" aria-hidden="true">
+    <rect x="3.5" y="5" width="17" height="15.5" rx="3" />
+    <path d="M3.5 10h17M8 3v4M16 3v4" />
+  </svg>
+  @if (shortDate()) {
+    <span class="date-text">{{ shortDate() }}</span>
+  }
+</button>
+
+<!-- Invisible date input: it only exists so the browser can show its calendar next to the button -->
+<input
+  #picker
+  class="hidden-picker"
+  type="date"
+  tabindex="-1"
+  aria-hidden="true"
+  [value]="value()"
+  (change)="onPick($event)"
+/>

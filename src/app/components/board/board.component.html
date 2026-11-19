@@ -1,0 +1,10 @@
+<section class="board" aria-label="categories">
+  @for (category of sortedCategories(); track category.id) {
+    <app-category-card
+      [category]="category"
+      (completed)="removeCategory(category.id)"
+      (subTaskCompleted)="removeSubTask(category.id, $event)"
+      (subTaskMoved)="moveSubTask(category.id, $event.previousIndex, $event.currentIndex)"
+    />
+  }
+</section>
