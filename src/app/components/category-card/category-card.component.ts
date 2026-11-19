@@ -13,6 +13,7 @@ import {
 import { Category } from '../../models/category.model';
 import { ColorService } from '../../services/color.service';
 import { NewTaskStep } from '../../models/task.model';
+import { downloadIcs, hasCalendarEvents } from '../../utils/calendar.util';
 import { formatDueInWithDate } from '../../utils/date.util';
 import { AddSubTaskComponent } from '../add-sub-task/add-sub-task.component';
 import { ConfirmDoneDialogComponent } from '../confirm-done-dialog/confirm-done-dialog.component';
@@ -82,6 +83,14 @@ export class CategoryCardComponent {
       field?.focus();
       field?.select();
     });
+  }
+
+  /** True when the card or one of its sub-tasks has a due date to put in a calendar. */
+  readonly canAddToCalendar = computed(() => hasCalendarEvents(this.category()));
+
+  /** Downloads a calendar file; opening it adds the due dates (with reminders) to the user's calendar. */
+  addToCalendar(): void {
+    downloadIcs(this.category());
   }
 
   toggleEdit(): void {

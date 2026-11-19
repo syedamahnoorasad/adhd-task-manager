@@ -1,3 +1,4 @@
+import { CdkDragHandle } from '@angular/cdk/drag-drop';
 import { Component, computed, input, output } from '@angular/core';
 import { SubTask } from '../../models/sub-task.model';
 import { formatDueOn } from '../../utils/date.util';
@@ -6,7 +7,7 @@ import { DuePillComponent } from '../due-pill/due-pill.component';
 
 @Component({
   selector: 'app-sub-task-card',
-  imports: [DueDateButtonComponent, DuePillComponent],
+  imports: [CdkDragHandle, DueDateButtonComponent, DuePillComponent],
   templateUrl: './sub-task-card.component.html',
   styleUrl: './sub-task-card.component.css',
 })

@@ -4,6 +4,8 @@
   [style.background]="background()"
   [style.color]="textColor()"
 >
+  <!-- Dragging starts on the card itself, but not on the text, so the text can be selected -->
+  <div class="drag-surface" cdkDragHandle aria-hidden="true"></div>
   <div class="sub-top">
     @if (editing()) {
       <input

@@ -12,6 +12,26 @@
   border-radius: 0.6rem;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
   cursor: grab;
+  position: relative;
+}
+
+/* Covers the card behind the content: grabbing it drags the card */
+.drag-surface {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+/* Content sits above the drag surface but lets clicks on empty space fall through to it */
+.sub-top,
+.sub-due {
+  position: relative;
+  pointer-events: none;
+}
+
+.sub-top > *,
+.sub-due-edit {
+  pointer-events: auto;
 }
 
 /* While editing, the card is for typing in, not dragging */
@@ -92,6 +112,9 @@
 }
 
 .sub-text {
+  cursor: text;
+  user-select: text;
+  -webkit-user-select: text;
   flex: 1;
   min-width: 0;
   margin: 0;
