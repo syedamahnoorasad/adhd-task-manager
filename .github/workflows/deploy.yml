@@ -1,0 +1,49 @@
+name: Deploy to GitHub Pages
+
+# Builds the app and publishes it every time main is pushed.
+# You can also run it by hand from the repo's Actions tab.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Only one deploy at a time; a newer push replaces one that is still running.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # The site lives at https://<user>.github.io/adhd-task-manager/, so the app
+      # needs that sub-path as its base. If the repo is renamed, change it here too.
+      - run: npx ng build --configuration production --base-href /adhd-task-manager/
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/adhd-task-manager/browser
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
