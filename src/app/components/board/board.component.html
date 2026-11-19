@@ -4,6 +4,10 @@
       [category]="category"
       (completed)="removeCategory(category.id)"
       (subTaskCompleted)="removeSubTask(category.id, $event)"
+      (titleChanged)="renameCategory(category.id, $event)"
+      (dueDateChanged)="setCategoryDueDate(category.id, $event)"
+      (subTaskDueDateChanged)="setSubTaskDueDate(category.id, $event.id, $event.dueDate)"
+      (subTaskRenamed)="renameSubTask(category.id, $event.id, $event.text)"
       (subTaskAdded)="addSubTask(category.id, $event)"
       (subTaskMoved)="moveSubTask(category.id, $event.previousIndex, $event.currentIndex)"
     />

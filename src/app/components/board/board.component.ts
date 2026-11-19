@@ -73,6 +73,48 @@ export class BoardComponent {
     this.categories.update((categories) => [...categories, category]);
   }
 
+  /** The pencil: a category card's title was edited. */
+  renameCategory(categoryId: number, title: string): void {
+    this.categories.update((categories) =>
+      categories.map((category) => (category.id === categoryId ? { ...category, title } : category)),
+    );
+  }
+
+  /** The pencil: a category card's due date was changed. The board re-sorts by due date. */
+  setCategoryDueDate(categoryId: number, dueDate: string | null): void {
+    this.categories.update((categories) =>
+      categories.map((category) => (category.id === categoryId ? { ...category, dueDate } : category)),
+    );
+  }
+
+  /** The pencil: a sub-card's due date was changed. */
+  setSubTaskDueDate(categoryId: number, subTaskId: number, dueDate: string | null): void {
+    this.categories.update((categories) =>
+      categories.map((category) =>
+        category.id === categoryId
+          ? {
+              ...category,
+              subTasks: category.subTasks.map((s) => (s.id === subTaskId ? { ...s, dueDate } : s)),
+            }
+          : category,
+      ),
+    );
+  }
+
+  /** The pencil: a sub-card's text was edited. */
+  renameSubTask(categoryId: number, subTaskId: number, text: string): void {
+    this.categories.update((categories) =>
+      categories.map((category) =>
+        category.id === categoryId
+          ? {
+              ...category,
+              subTasks: category.subTasks.map((s) => (s.id === subTaskId ? { ...s, text } : s)),
+            }
+          : category,
+      ),
+    );
+  }
+
   /** "+ there's more" - the new sub-card goes to the bottom of the list (lowest priority). */
   addSubTask(categoryId: number, step: NewTaskStep): void {
     const subTask = { id: this.nextSubTaskId++, text: step.text, dueDate: step.dueDate };

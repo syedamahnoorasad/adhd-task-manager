@@ -1,19 +1,48 @@
-<article class="sub-card" [style.background]="background()" [style.color]="textColor()">
+<article
+  class="sub-card"
+  [class.editing]="editing()"
+  [style.background]="background()"
+  [style.color]="textColor()"
+>
   <div class="sub-top">
-    <p class="sub-text">{{ subTask().text }}</p>
-    <button
-      class="tick-button"
-      type="button"
-      [attr.aria-label]="'done: ' + subTask().text"
-      (click)="completed.emit()"
-    >
-      <svg class="tick-icon" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M4.5 12.5l5 5 10-11" />
-      </svg>
-    </button>
+    @if (editing()) {
+      <input
+        #field
+        class="sub-edit"
+        type="text"
+        autocomplete="off"
+        [value]="subTask().text"
+        [attr.aria-label]="'edit: ' + subTask().text"
+        (blur)="commit(field)"
+        (keydown.enter)="field.blur()"
+        (keydown.escape)="cancel(field)"
+      />
+    } @else {
+      <p class="sub-text">{{ subTask().text }}</p>
+    }
+    @if (!editing()) {
+      <button
+        class="tick-button"
+        type="button"
+        [attr.aria-label]="'done: ' + subTask().text"
+        (click)="completed.emit()"
+      >
+        <svg class="tick-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4.5 12.5l5 5 10-11" />
+        </svg>
+      </button>
+    }
   </div>
 
-  @if (dueLabel()) {
+  @if (editing()) {
+    <!-- While editing, the due pill becomes a calendar button in the same spot -->
+    <app-due-date-button
+      class="sub-due sub-due-edit"
+      label="sub-task"
+      [value]="subTask().dueDate ?? ''"
+      (valueChange)="dueDateChanged.emit($event || null)"
+    />
+  } @else if (dueLabel()) {
     <app-due-pill class="sub-due" [text]="dueLabel()" />
   }
 </article>

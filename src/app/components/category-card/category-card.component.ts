@@ -1,16 +1,34 @@
 import { CdkDrag, CdkDragDrop, CdkDropList } from '@angular/cdk/drag-drop';
-import { Component, computed, inject, input, output } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  computed,
+  effect,
+  inject,
+  input,
+  output,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { Category } from '../../models/category.model';
 import { ColorService } from '../../services/color.service';
 import { NewTaskStep } from '../../models/task.model';
 import { formatDueInWithDate } from '../../utils/date.util';
 import { AddSubTaskComponent } from '../add-sub-task/add-sub-task.component';
+import { DueDateButtonComponent } from '../due-date-button/due-date-button.component';
 import { DuePillComponent } from '../due-pill/due-pill.component';
 import { SubTaskCardComponent } from '../sub-task-card/sub-task-card.component';
 
 @Component({
   selector: 'app-category-card',
-  imports: [AddSubTaskComponent, CdkDrag, CdkDropList, DuePillComponent, SubTaskCardComponent],
+  imports: [
+    AddSubTaskComponent,
+    CdkDrag,
+    CdkDropList,
+    DueDateButtonComponent,
+    DuePillComponent,
+    SubTaskCardComponent,
+  ],
   templateUrl: './category-card.component.html',
   styleUrl: './category-card.component.css',
 })
@@ -28,6 +46,51 @@ export class CategoryCardComponent {
 
   /** Fires when a sub-card is dropped in a new spot in this card's list. */
   readonly subTaskMoved = output<{ previousIndex: number; currentIndex: number }>();
+
+  /** Fires with the new title when a title edit is kept. */
+  readonly titleChanged = output<string>();
+
+  /** Fires with a sub-task's id and its new text when an edit is kept. */
+  readonly subTaskRenamed = output<{ id: number; text: string }>();
+
+  /** Fires with the card's new due date (yyyy-mm-dd), or null when it was cleared. */
+  readonly dueDateChanged = output<string | null>();
+
+  /** Fires with a sub-task's id and its new due date, or null when it was cleared. */
+  readonly subTaskDueDateChanged = output<{ id: number; dueDate: string | null }>();
+
+  /** True while the pencil is switched on: the title and sub-task texts can be edited. */
+  readonly editing = signal(false);
+
+  private readonly titleField = viewChild<ElementRef<HTMLInputElement>>('titleInput');
+
+  constructor() {
+    // As soon as edit mode starts, put the cursor in the title with its text selected.
+    effect(() => {
+      const field = this.titleField()?.nativeElement;
+      field?.focus();
+      field?.select();
+    });
+  }
+
+  toggleEdit(): void {
+    this.editing.update((on) => !on);
+  }
+
+  /** Clicking out of the title field (or pressing Enter) keeps the new title. An empty field is put back. */
+  commitTitle(field: HTMLInputElement): void {
+    const title = field.value.trim();
+    if (title && title !== this.category().title) {
+      this.titleChanged.emit(title);
+    }
+    field.value = title || this.category().title;
+  }
+
+  /** Escape puts the old title back. */
+  cancelTitle(field: HTMLInputElement): void {
+    field.value = this.category().title;
+    field.blur();
+  }
 
   onDrop(event: CdkDragDrop<unknown>): void {
     if (event.previousIndex !== event.currentIndex) {

@@ -31,9 +31,41 @@
   overflow-wrap: anywhere;
 }
 
-/* The due pill sits in the top-right corner, with the title following it below */
+/* While editing, the title is an input with the same look as the heading */
+.card-title-edit {
+  width: 100%;
+  min-width: 0;
+  padding: 0.1rem 0.5rem;
+  border: 1.5px solid var(--color-card-border);
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.7);
+  color: inherit;
+  font-family: var(--font-family);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.card-title-edit:focus {
+  outline: 2px solid var(--color-card-border);
+  outline-offset: 1px;
+}
+
+/*
+ * The due pill sits tucked into the top-right corner, close to the card's edge, with the
+ * title following it below. The negative margins pull it out of the card's padding.
+ */
 .card-due {
   align-self: flex-end;
+  margin-top: -0.55rem;
+  margin-right: -0.55rem;
+}
+
+/* The calendar button that replaces the pill while editing: white with dark ink */
+.card-due-edit {
+  --color-button: var(--color-pill-text);
+  --due-button-background: var(--color-pill-background);
+  --due-button-border: var(--color-card-border);
 }
 
 /* Sub-cards stack in one vertical list on top of the card */
@@ -43,11 +75,57 @@
   gap: 0.6rem;
 }
 
-/* "i did it!" sits in the bottom-right corner, whatever the card's height */
+/* Pencil in the bottom-left corner, "i did it!" in the bottom-right, whatever the card's height */
 .card-footer {
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: space-between;
   margin-top: auto;
+}
+
+.edit-button {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  padding: 0;
+  border: 2px solid var(--color-pill-border);
+  border-radius: 50%;
+  background: var(--color-pill-background);
+  color: var(--color-pill-text);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.edit-button:hover {
+  transform: scale(1.08);
+}
+
+.edit-button:focus-visible {
+  outline: 2px solid var(--color-pill-text);
+  outline-offset: 3px;
+}
+
+/* Switched on: a white pill that says "done?", styled like the "i did it!" button */
+.edit-button.active {
+  width: auto;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  background: var(--color-pill-background);
+  color: var(--color-pill-text);
+  font-family: var(--font-family);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.pencil-icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .done-button {
