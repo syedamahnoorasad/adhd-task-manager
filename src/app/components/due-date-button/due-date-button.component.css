@@ -12,9 +12,9 @@
   height: 100%;
   min-height: 2.35rem;
   padding: 0.35rem 0.55rem;
-  border: 1px solid var(--color-button);
+  border: 1px solid var(--due-button-border, var(--color-button));
   border-radius: 0.6rem;
-  background: transparent;
+  background: var(--due-button-background, transparent);
   color: var(--color-button);
   font-family: var(--font-family);
   font-size: 0.85rem;
@@ -47,10 +47,10 @@
   bottom: calc(100% + 0.4rem);
   right: 0;
   padding: 0.2rem 0.55rem;
-  border: 1px solid var(--color-button);
+  border: 1px solid var(--color-pill-border);
   border-radius: 0.5rem;
-  background: var(--color-background);
-  color: var(--color-button);
+  background: var(--color-pill-background);
+  color: var(--color-pill-text);
   font-size: 0.8rem;
   white-space: nowrap;
   pointer-events: none;

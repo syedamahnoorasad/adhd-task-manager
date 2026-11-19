@@ -1,8 +1,9 @@
 import { moveItemInArray } from '@angular/cdk/drag-drop';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { Category } from '../../models/category.model';
-import { NewTaskDraft } from '../../models/task.model';
+import { NewTaskDraft, NewTaskStep } from '../../models/task.model';
 import { ColorService } from '../../services/color.service';
+import { StorageService } from '../../services/storage.service';
 import { CategoryCardComponent } from '../category-card/category-card.component';
 
 @Component({
@@ -34,8 +35,27 @@ export class BoardComponent {
   );
 
   private readonly colors = inject(ColorService);
+  private readonly storage = inject(StorageService);
   private nextCategoryId = 1;
   private nextSubTaskId = 1;
+
+  /**
+   * True once the saved board has been read back. Nothing is written before that, so a
+   * slow or failed read can never overwrite what is stored with an empty board.
+   */
+  private readonly loaded = signal(false);
+
+  constructor() {
+    void this.loadSavedBoard();
+
+    // Every change to the board (add, remove, drag...) is saved.
+    effect(() => {
+      const categories = this.categories();
+      if (this.loaded()) {
+        void this.saveBoard(categories);
+      }
+    });
+  }
 
   /** Turns what the "new task" form produced into a category card with its sub-cards. */
   addCategory(draft: NewTaskDraft): void {
@@ -53,6 +73,18 @@ export class BoardComponent {
     this.categories.update((categories) => [...categories, category]);
   }
 
+  /** "+ there's more" - the new sub-card goes to the bottom of the list (lowest priority). */
+  addSubTask(categoryId: number, step: NewTaskStep): void {
+    const subTask = { id: this.nextSubTaskId++, text: step.text, dueDate: step.dueDate };
+    this.categories.update((categories) =>
+      categories.map((category) =>
+        category.id === categoryId
+          ? { ...category, subTasks: [...category.subTasks, subTask] }
+          : category,
+      ),
+    );
+  }
+
   /** A sub-card was dragged to a new spot. Its position is its priority, so its shade follows. */
   moveSubTask(categoryId: number, previousIndex: number, currentIndex: number): void {
     this.categories.update((categories) =>
@@ -65,6 +97,32 @@ export class BoardComponent {
         return { ...category, subTasks };
       }),
     );
+  }
+
+  private async loadSavedBoard(): Promise<void> {
+    try {
+      const saved = await this.storage.loadCategories();
+
+      // Carry on numbering after the highest ids already stored, so new ids never clash.
+      this.nextCategoryId = Math.max(0, ...saved.map((c) => c.id)) + 1;
+      this.nextSubTaskId =
+        Math.max(0, ...saved.flatMap((c) => c.subTasks.map((s) => s.id))) + 1;
+
+      this.categories.set(saved);
+      this.loaded.set(true);
+    } catch (error) {
+      // The board still works, it just won't be remembered. Saving stays switched off
+      // so whatever is stored (and couldn't be read) is left alone.
+      console.error('Could not load the saved board; changes will not be saved.', error);
+    }
+  }
+
+  private async saveBoard(categories: Category[]): Promise<void> {
+    try {
+      await this.storage.saveCategories(categories);
+    } catch (error) {
+      console.error('Could not save the board.', error);
+    }
   }
 
   /** "i did it!" - the whole category card goes away. */

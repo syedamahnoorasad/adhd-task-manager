@@ -2,13 +2,15 @@ import { CdkDrag, CdkDragDrop, CdkDropList } from '@angular/cdk/drag-drop';
 import { Component, computed, inject, input, output } from '@angular/core';
 import { Category } from '../../models/category.model';
 import { ColorService } from '../../services/color.service';
+import { NewTaskStep } from '../../models/task.model';
 import { formatDueInWithDate } from '../../utils/date.util';
+import { AddSubTaskComponent } from '../add-sub-task/add-sub-task.component';
 import { DuePillComponent } from '../due-pill/due-pill.component';
 import { SubTaskCardComponent } from '../sub-task-card/sub-task-card.component';
 
 @Component({
   selector: 'app-category-card',
-  imports: [CdkDrag, CdkDropList, DuePillComponent, SubTaskCardComponent],
+  imports: [AddSubTaskComponent, CdkDrag, CdkDropList, DuePillComponent, SubTaskCardComponent],
   templateUrl: './category-card.component.html',
   styleUrl: './category-card.component.css',
 })
@@ -20,6 +22,9 @@ export class CategoryCardComponent {
 
   /** Fires with a sub-task's id when its tick is pressed. */
   readonly subTaskCompleted = output<number>();
+
+  /** Fires with the details of a sub-task added through "+ there's more". */
+  readonly subTaskAdded = output<NewTaskStep>();
 
   /** Fires when a sub-card is dropped in a new spot in this card's list. */
   readonly subTaskMoved = output<{ previousIndex: number; currentIndex: number }>();

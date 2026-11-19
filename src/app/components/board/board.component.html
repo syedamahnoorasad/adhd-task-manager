@@ -4,6 +4,7 @@
       [category]="category"
       (completed)="removeCategory(category.id)"
       (subTaskCompleted)="removeSubTask(category.id, $event)"
+      (subTaskAdded)="addSubTask(category.id, $event)"
       (subTaskMoved)="moveSubTask(category.id, $event.previousIndex, $event.currentIndex)"
     />
   }

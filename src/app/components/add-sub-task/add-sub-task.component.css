@@ -1,0 +1,89 @@
+:host {
+  display: block;
+}
+
+/* Same width as a sub-card; dashed and see-through so it reads as "room for one more" */
+.more-button {
+  display: block;
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 1.5px dashed var(--color-card-border);
+  border-radius: 0.6rem;
+  background: transparent;
+  color: var(--color-card-border);
+  font-family: var(--font-family);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+
+.more-button:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.more-button:focus-visible {
+  outline: 2px solid var(--color-card-border);
+  outline-offset: 2px;
+}
+
+.more-form {
+  /* the calendar button in here is white with dark ink, like the other white buttons */
+  --color-button: var(--color-pill-text);
+  --due-button-background: var(--color-pill-background);
+  --due-button-border: var(--color-card-border);
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.6rem;
+  border: 1.5px solid var(--color-card-border);
+  border-radius: 0.6rem;
+  background: transparent;
+  color: var(--color-pill-text);
+}
+
+.more-field {
+  width: 100%;
+  min-width: 0;
+  padding: 0.45rem 0.6rem;
+  border: 1.5px solid var(--color-card-border);
+  border-radius: 0.5rem;
+  background: #ffffff;
+  color: #111111;
+  font-family: var(--font-family);
+  font-size: 0.95rem;
+}
+
+.more-field:focus {
+  outline: 2px solid var(--color-card-border);
+  outline-offset: 1px;
+}
+
+.more-actions {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+}
+
+.more-add {
+  padding: 0.35rem 1rem;
+  border: 1.5px solid var(--color-pill-border);
+  border-radius: 999px;
+  background: var(--color-pill-background);
+  color: var(--color-pill-text);
+  font-family: var(--font-family);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.more-add:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.more-add:focus-visible {
+  outline: 2px solid var(--color-pill-text);
+  outline-offset: 2px;
+}

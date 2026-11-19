@@ -18,6 +18,8 @@
     }
   </div>
 
+  <app-add-sub-task (added)="subTaskAdded.emit($event)" />
+
   <footer class="card-footer">
     <button class="done-button" type="button" (click)="completed.emit()">
       i did it!
