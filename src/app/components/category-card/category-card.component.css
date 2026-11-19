@@ -115,13 +115,15 @@
 /* Switched on: a white pill that says "done?", styled like the "i did it!" button */
 .edit-button.active {
   width: auto;
-  padding: 0 0.9rem;
+  height: auto;
+  padding: 0.4rem 0.9rem;
   border-radius: 999px;
   background: var(--color-pill-background);
   color: var(--color-pill-text);
   font-family: var(--font-family);
   font-size: 1rem;
   font-weight: 700;
+  line-height: normal;
 }
 
 .pencil-icon {
@@ -146,6 +148,7 @@
   font-family: var(--font-family);
   font-size: 1rem;
   font-weight: 700;
+  line-height: normal;
   cursor: pointer;
   transition: transform 0.15s ease;
 }

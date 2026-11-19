@@ -1,0 +1,83 @@
+.confirm {
+  width: min(26rem, calc(100vw - 2rem));
+  padding: 0;
+  border: 2px solid var(--color-card-border);
+  border-radius: 1rem;
+  background: var(--color-background);
+  color: var(--color-title);
+  animation: confirm-in 0.15s ease-out;
+}
+
+.confirm::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.confirm-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.5rem;
+}
+
+.confirm-message {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+}
+
+/* "i'll double check" on the left, "yes, i am done!" on the right */
+.confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.confirm-back,
+.confirm-yes {
+  padding: 0.5rem 1.1rem;
+  border: 2px solid var(--color-pill-border);
+  border-radius: 999px;
+  font-family: var(--font-family);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.confirm-back:hover,
+.confirm-yes:hover {
+  transform: scale(1.04);
+}
+
+/* The safe choice: see-through with a white outline */
+.confirm-back {
+  background: transparent;
+  color: var(--color-title);
+}
+
+/* The one that removes the card: white with black text, like "i did it!" */
+.confirm-yes {
+  background: var(--color-pill-background);
+  color: var(--color-pill-text);
+}
+
+.confirm-back:focus-visible,
+.confirm-yes:focus-visible {
+  outline: 2px solid var(--color-title);
+  outline-offset: 3px;
+}
+
+@keyframes confirm-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

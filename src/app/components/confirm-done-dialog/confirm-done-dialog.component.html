@@ -1,0 +1,18 @@
+<dialog
+  #dialog
+  class="confirm"
+  aria-labelledby="confirm-done-message"
+  (cancel)="onEscape($event)"
+  (click)="onDialogClick($event)"
+>
+  <div class="confirm-body">
+    <p id="confirm-done-message" class="confirm-message">
+      are you sure, you wrapped up all the details 😒
+    </p>
+
+    <div class="confirm-actions">
+      <button class="confirm-back" type="button" (click)="cancelled.emit()">i'll double check</button>
+      <button class="confirm-yes" type="button" (click)="confirmed.emit()">yes, i am done! 🎉</button>
+    </div>
+  </div>
+</dialog>

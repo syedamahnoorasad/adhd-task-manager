@@ -15,6 +15,7 @@ import { ColorService } from '../../services/color.service';
 import { NewTaskStep } from '../../models/task.model';
 import { formatDueInWithDate } from '../../utils/date.util';
 import { AddSubTaskComponent } from '../add-sub-task/add-sub-task.component';
+import { ConfirmDoneDialogComponent } from '../confirm-done-dialog/confirm-done-dialog.component';
 import { DueDateButtonComponent } from '../due-date-button/due-date-button.component';
 import { DuePillComponent } from '../due-pill/due-pill.component';
 import { SubTaskCardComponent } from '../sub-task-card/sub-task-card.component';
@@ -25,6 +26,7 @@ import { SubTaskCardComponent } from '../sub-task-card/sub-task-card.component';
     AddSubTaskComponent,
     CdkDrag,
     CdkDropList,
+    ConfirmDoneDialogComponent,
     DueDateButtonComponent,
     DuePillComponent,
     SubTaskCardComponent,
@@ -35,8 +37,17 @@ import { SubTaskCardComponent } from '../sub-task-card/sub-task-card.component';
 export class CategoryCardComponent {
   readonly category = input.required<Category>();
 
-  /** Fires when the user presses "i did it!". */
+  /** Fires only once the user has answered "yes, i am done!" in the prompt. */
   readonly completed = output<void>();
+
+  /** True while the "are you sure?" prompt is showing. */
+  readonly confirming = signal(false);
+
+  /** "yes, i am done!" - close the prompt and let the board remove the card. */
+  finish(): void {
+    this.confirming.set(false);
+    this.completed.emit();
+  }
 
   /** Fires with a sub-task's id when its tick is pressed. */
   readonly subTaskCompleted = output<number>();

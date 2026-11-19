@@ -1,6 +1,7 @@
 :host {
   display: inline-block;
   flex-shrink: 0;
+  max-width: 100%; /* never wider than the card; the text shrinks to fit instead of wrapping */
 }
 
 .pill {
@@ -24,10 +25,10 @@
   font-weight: 700;
   line-height: 1.25; /* same line height as the card title, so the pill hugs the text */
 
-  /* Long wording (e.g. "Overdue by 100 days (Nov 10, 2025)") wraps inside the card instead of spilling out */
+  /* Long wording (e.g. "Overdue by 100 days (Nov 10, 2025)") stays on one line; the component shrinks the font to fit */
   max-width: 100%;
-  white-space: normal;
-  text-align: right;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 /*

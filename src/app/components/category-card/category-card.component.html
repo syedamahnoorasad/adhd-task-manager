@@ -64,11 +64,17 @@
       }
     </button>
 
-    <button class="done-button" type="button" (click)="completed.emit()">
-      i did it!
-      <svg class="tick-icon" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M4.5 12.5l5 5 10-11" />
-      </svg>
-    </button>
+    @if (!editing()) {
+      <button class="done-button" type="button" (click)="confirming.set(true)">
+        i did it!
+        <svg class="tick-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4.5 12.5l5 5 10-11" />
+        </svg>
+      </button>
+    }
   </footer>
+
+  @if (confirming()) {
+    <app-confirm-done-dialog (cancelled)="confirming.set(false)" (confirmed)="finish()" />
+  }
 </article>
