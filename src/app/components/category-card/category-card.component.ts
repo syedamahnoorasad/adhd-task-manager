@@ -2,6 +2,7 @@ import { CdkDrag, CdkDragDrop, CdkDropList } from '@angular/cdk/drag-drop';
 import {
   Component,
   ElementRef,
+  HostListener,
   computed,
   effect,
   inject,
@@ -13,7 +14,12 @@ import {
 import { Category } from '../../models/category.model';
 import { ColorService } from '../../services/color.service';
 import { NewTaskStep } from '../../models/task.model';
-import { downloadIcs, hasCalendarEvents } from '../../utils/calendar.util';
+import {
+  downloadIcs,
+  getCalendarEvents,
+  googleCalendarUrl,
+  outlookCalendarUrl,
+} from '../../utils/calendar.util';
 import { formatDueInWithDate } from '../../utils/date.util';
 import { AddSubTaskComponent } from '../add-sub-task/add-sub-task.component';
 import { ConfirmDoneDialogComponent } from '../confirm-done-dialog/confirm-done-dialog.component';
@@ -86,11 +92,37 @@ export class CategoryCardComponent {
   }
 
   /** True when the card or one of its sub-tasks has a due date to put in a calendar. */
-  readonly canAddToCalendar = computed(() => hasCalendarEvents(this.category()));
+  readonly canAddToCalendar = computed(() => getCalendarEvents(this.category()).length > 0);
 
-  /** Downloads a calendar file; opening it adds the due dates (with reminders) to the user's calendar. */
-  addToCalendar(): void {
+  /** True while the "Add to Calendar" menu is showing. */
+  readonly calendarOpen = signal(false);
+
+  /** One row per due date (the card itself, then each dated sub-task), with its Google and Outlook links. */
+  readonly calendarEvents = computed(() =>
+    getCalendarEvents(this.category()).map((event) => ({
+      ...event,
+      google: googleCalendarUrl(event),
+      outlook: outlookCalendarUrl(event),
+    })),
+  );
+
+  /** Downloads one calendar file with every due date (and reminders) in it. */
+  downloadCalendarFile(): void {
     downloadIcs(this.category());
+    this.calendarOpen.set(false);
+  }
+
+  /** Clicking anywhere outside the menu closes it. */
+  @HostListener('document:click', ['$event'])
+  closeCalendarOnOutsideClick(event: MouseEvent): void {
+    if (this.calendarOpen() && !(event.target as Element).closest('.calendar-wrap')) {
+      this.calendarOpen.set(false);
+    }
+  }
+
+  @HostListener('document:keydown.escape')
+  closeCalendarOnEscape(): void {
+    this.calendarOpen.set(false);
   }
 
   toggleEdit(): void {

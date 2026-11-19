@@ -87,6 +87,7 @@
   align-items: center;
   justify-content: space-between;
   margin-top: auto;
+  position: relative;
 }
 
 .edit-button {
@@ -124,6 +125,72 @@
   font-size: 1rem;
   font-weight: 700;
   line-height: normal;
+}
+
+.calendar-wrap {
+  /* no positioning here: the menu measures from the footer, so it spans the card's width */
+  display: contents;
+}
+
+/* The menu opens above the button; each row is one due date with links to add it */
+.calendar-menu {
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.7rem 0.8rem;
+  border: 2px solid var(--color-pill-border);
+  border-radius: 0.8rem;
+  background: var(--color-pill-background);
+  color: var(--color-pill-text);
+  font-family: var(--font-family);
+  font-size: 0.85rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+.calendar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.calendar-row-title {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.calendar-row-links {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.calendar-row-links a,
+.calendar-file {
+  padding: 0.2rem 0.7rem;
+  border: 1.5px solid var(--color-pill-text);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-pill-text);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.calendar-row-links a:hover,
+.calendar-file:hover {
+  background: var(--color-pill-text);
+  color: var(--color-pill-background);
+}
+
+.calendar-file {
+  align-self: flex-start;
+  margin-top: 0.2rem;
+  border-style: dashed;
 }
 
 /* Calendar with a +, between the pencil and "i did it!": same round white button as the pencil */

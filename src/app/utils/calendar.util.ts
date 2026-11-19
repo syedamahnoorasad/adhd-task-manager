@@ -1,7 +1,7 @@
 import { Category } from '../models/category.model';
 
 /** One calendar event: an all-day entry on its due date. */
-interface CalendarEvent {
+export interface CalendarEvent {
   uid: string;
   title: string;
   description: string;
@@ -13,13 +13,70 @@ export function hasCalendarEvents(category: Category): boolean {
   return buildEvents(category).length > 0;
 }
 
+export function getCalendarEvents(category: Category): CalendarEvent[] {
+  return buildEvents(category);
+}
+
+/** A link that opens Google Calendar's "new event" screen, filled in. */
+export function googleCalendarUrl(event: CalendarEvent): string {
+  const params = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: event.title,
+    dates: `${compactDate(event.date)}/${nextDay(event.date)}`,
+    details: event.description,
+  });
+  return `https://calendar.google.com/calendar/render?${params}`;
+}
+
+/** A link that opens Outlook's "new event" screen, filled in. */
+export function outlookCalendarUrl(event: CalendarEvent): string {
+  const end = nextDay(event.date);
+  const params = new URLSearchParams({
+    path: '/calendar/action/compose',
+    rru: 'addevent',
+    subject: event.title,
+    startdt: event.date,
+    enddt: `${end.slice(0, 4)}-${end.slice(4, 6)}-${end.slice(6)}`,
+    allday: 'true',
+    // Outlook's text box is HTML, so plain line breaks would be squashed into one line
+    body: event.description
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/\n/g, '<br>'),
+  });
+  return `https://outlook.office.com/calendar/0/deeplink/compose?${params}`;
+}
+
+/** "2026-11-27" -> "Nov 27, 2026" */
+function readableDate(isoDate: string): string {
+  const [year, month, day] = isoDate.split('-').map(Number);
+  return new Date(year, month - 1, day).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
+}
+
+/** The text of a card's event: every sub-task, each with its own due date. */
+function stepsDescription(category: Category): string {
+  if (category.subTasks.length === 0) {
+    return 'Due date for this whole task.';
+  }
+  const steps = category.subTasks.map(
+    (subTask) =>
+      `• ${subTask.text} (${subTask.dueDate ? 'due ' + readableDate(subTask.dueDate) : 'no due date'})`,
+  );
+  return ['Subtasks:', ...steps].join('\n');
+}
+
 function buildEvents(category: Category): CalendarEvent[] {
   const events: CalendarEvent[] = [];
   if (category.dueDate) {
     events.push({
       uid: `category-${category.id}`,
       title: category.title,
-      description: 'Due date for this whole task.',
+      description: stepsDescription(category),
       date: category.dueDate,
     });
   }
@@ -28,7 +85,7 @@ function buildEvents(category: Category): CalendarEvent[] {
       events.push({
         uid: `category-${category.id}-step-${subTask.id}`,
         title: `${subTask.text} (${category.title})`,
-        description: `A step of "${category.title}".`,
+        description: `A step of "${category.title}".\nDue ${readableDate(subTask.dueDate)}.`,
         date: subTask.dueDate,
       });
     }

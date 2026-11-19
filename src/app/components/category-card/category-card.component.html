@@ -65,19 +65,40 @@
     </button>
 
     @if (!editing()) {
-      <button
-        class="calendar-button"
-        type="button"
-        [attr.data-tip]="canAddToCalendar() ? 'Add to Calendar' : 'Add a due date first'"
-        [attr.aria-label]="'Add to Calendar'"
-        [disabled]="!canAddToCalendar()"
-        (click)="addToCalendar()"
-      >
-        <svg class="calendar-plus-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="3" y="4.5" width="18" height="16.5" rx="3" />
-          <path d="M3 9.5h18M8 2.5v4M16 2.5v4M12 12.5v6M9 15.5h6" />
-        </svg>
-      </button>
+      <div class="calendar-wrap">
+        <button
+          class="calendar-button"
+          type="button"
+          aria-haspopup="menu"
+          [attr.aria-expanded]="calendarOpen()"
+          [attr.data-tip]="calendarOpen() ? null : canAddToCalendar() ? 'Add to Calendar' : 'Add a due date first'"
+          aria-label="Add to Calendar"
+          [disabled]="!canAddToCalendar()"
+          (click)="calendarOpen.set(!calendarOpen())"
+        >
+          <svg class="calendar-plus-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="4.5" width="18" height="16.5" rx="3" />
+            <path d="M3 9.5h18M8 2.5v4M16 2.5v4M12 12.5v6M9 15.5h6" />
+          </svg>
+        </button>
+
+        @if (calendarOpen()) {
+          <div class="calendar-menu" role="menu" aria-label="Add to Calendar">
+            @for (event of calendarEvents(); track event.uid) {
+              <div class="calendar-row">
+                <span class="calendar-row-title">{{ event.title }}</span>
+                <span class="calendar-row-links">
+                  <a role="menuitem" [href]="event.google" target="_blank" rel="noopener" (click)="calendarOpen.set(false)">Google</a>
+                  <a role="menuitem" [href]="event.outlook" target="_blank" rel="noopener" (click)="calendarOpen.set(false)">Outlook</a>
+                </span>
+              </div>
+            }
+            <button class="calendar-file" type="button" role="menuitem" (click)="downloadCalendarFile()">
+              download all (.ics file)
+            </button>
+          </div>
+        }
+      </div>
 
       <button class="done-button" type="button" (click)="confirming.set(true)">
         i did it!
