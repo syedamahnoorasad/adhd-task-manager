@@ -1,0 +1,39 @@
+:host {
+  display: block;
+}
+
+/* Round, solid black with a white outline like the back up / restore buttons, so it reads over any card */
+.report-button {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 1.9rem; /* same height as the back up / restore buttons */
+  height: 1.9rem;
+  border: 1.5px solid var(--color-pill-border);
+  border-radius: 50%;
+  background: var(--color-background);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+  color: var(--color-title);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.report-button:hover {
+  background: var(--color-pill-background);
+  color: var(--color-pill-text);
+  transform: scale(1.08);
+}
+
+.report-button:focus-visible {
+  outline: 2px solid var(--color-title);
+  outline-offset: 3px;
+}
+
+.report-icon {
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}

@@ -4,6 +4,7 @@ import {
   HostListener,
   effect,
   inject,
+  input,
   output,
   signal,
   viewChild,
@@ -19,6 +20,12 @@ import { DueDateButtonComponent } from '../due-date-button/due-date-button.compo
   styleUrl: './add-sub-task.component.css',
 })
 export class AddSubTaskComponent {
+  /** Background of the open form: the shade the new sub-card would get at the bottom of the list. */
+  readonly background = input('transparent');
+
+  /** Text color that reads well on that background. */
+  readonly textColor = input('#111111');
+
   /** Fires with the new sub-task's text and optional due date. */
   readonly added = output<NewTaskStep>();
 

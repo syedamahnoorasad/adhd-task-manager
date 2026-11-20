@@ -36,6 +36,7 @@
 
 /* While editing, the card is for typing in, not dragging */
 .sub-card.editing {
+  padding-bottom: 0.8rem; /* same as the side padding, so the calendar button is as far from the bottom edge as from the right */
   cursor: default;
 }
 

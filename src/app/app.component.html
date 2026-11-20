@@ -1,9 +1,13 @@
 <main class="screen">
-  <app-backup-buttons
-    [categories]="board.categories()"
-    (restored)="board.replaceBoard($event)"
-    (merged)="board.mergeBoard($event)"
-  />
+  <!-- Floats in the bottom-right corner, on top of any cards behind -->
+  <div class="floating-actions">
+    <app-backup-buttons
+      [categories]="board.categories()"
+      (restored)="board.replaceBoard($event)"
+      (merged)="board.mergeBoard($event)"
+    />
+    <app-report-problem-button />
+  </div>
 
   <h1 class="screen-title">
     <span class="sparkle" aria-hidden="true">✨</span>

@@ -44,7 +44,11 @@
     }
   </div>
 
-  <app-add-sub-task (added)="subTaskAdded.emit($event)" />
+  <app-add-sub-task
+    [background]="newSubCard().background"
+    [textColor]="newSubCard().textColor"
+    (added)="subTaskAdded.emit($event)"
+  />
 
   <footer class="card-footer">
     <button

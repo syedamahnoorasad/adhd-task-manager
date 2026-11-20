@@ -28,31 +28,36 @@
 }
 
 .more-form {
-  /* the calendar button in here is white with dark ink, like the other white buttons */
+  /* Looks like a sub-card being edited: same shade, border, shadow and text box, with the white calendar button bottom-right */
   --color-button: var(--color-pill-text);
   --due-button-background: var(--color-pill-background);
   --due-button-border: var(--color-card-border);
 
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  padding: 0.6rem;
+  gap: 0.4rem;
+  padding: 0.65rem 0.8rem 0.8rem; /* bottom = right, so the buttons are the same distance from both edges */
   border: 1.5px solid var(--color-card-border);
   border-radius: 0.6rem;
-  background: transparent;
-  color: var(--color-pill-text);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
 }
 
 .more-field {
   width: 100%;
   min-width: 0;
-  padding: 0.45rem 0.6rem;
+  padding: 0.2rem 0.45rem;
   border: 1.5px solid var(--color-card-border);
-  border-radius: 0.5rem;
-  background: #ffffff;
-  color: #111111;
+  border-radius: 0.45rem;
+  background: rgba(255, 255, 255, 0.7);
+  color: inherit;
   font-family: var(--font-family);
   font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+.more-field::placeholder {
+  color: inherit;
+  opacity: 0.55;
 }
 
 .more-field:focus {
@@ -60,14 +65,16 @@
   outline-offset: 1px;
 }
 
+/* "add" next to the calendar button, both on the right like the calendar button in an edited sub-card */
 .more-actions {
   display: flex;
   align-items: stretch;
-  justify-content: space-between;
+  justify-content: flex-end;
+  gap: 0.5rem;
 }
 
 .more-add {
-  padding: 0.35rem 1rem;
+  padding: 0 1rem;
   border: 1.5px solid var(--color-pill-border);
   border-radius: 999px;
   background: var(--color-pill-background);

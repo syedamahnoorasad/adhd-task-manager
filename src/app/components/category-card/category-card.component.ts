@@ -158,6 +158,13 @@ export class CategoryCardComponent {
   readonly textColor = computed(() => this.colors.getTextColor(this.category().color));
   readonly dueLabel = computed(() => formatDueInWithDate(this.category().dueDate));
 
+  /** The shade a sub-card added now would get (the bottom of the list), for the "+ there's more" form. */
+  readonly newSubCard = computed(() => {
+    const { color, subTasks } = this.category();
+    const background = this.colors.getTaskColor(color, subTasks.length, subTasks.length + 1);
+    return { background, textColor: this.colors.getTextColor(background) };
+  });
+
   /** Each sub-card with its own shade: lighter the further down the list, so lower = lower priority. */
   readonly subCards = computed(() => {
     const { color, subTasks } = this.category();

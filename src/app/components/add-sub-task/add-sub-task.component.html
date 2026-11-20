@@ -1,7 +1,11 @@
 @if (!isOpen()) {
   <button class="more-button" type="button" data-tip="Add another sub-task to this card" (click)="open()">+ there's more</button>
 } @else {
-  <form class="more-form" (submit)="$event.preventDefault(); add()" (keydown.escape)="close()">
+  <form
+    class="more-form"
+    [style.background]="background()"
+    [style.color]="textColor()"
+    (submit)="$event.preventDefault(); add()" (keydown.escape)="close()">
     <input
       #textInput
       class="more-field"
