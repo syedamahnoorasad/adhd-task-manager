@@ -61,7 +61,7 @@ function readableDate(isoDate: string): string {
 /** The text of a card's event: every sub-task, each with its own due date. */
 function stepsDescription(category: Category): string {
   if (category.subTasks.length === 0) {
-    return 'Due date for this whole task.';
+    return 'Due date for this whole project.';
   }
   const steps = category.subTasks.map(
     (subTask) =>
@@ -157,7 +157,7 @@ export function downloadIcs(category: Category): void {
   const blob = new Blob([buildIcs(category)], { type: 'text/calendar;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
-  const name = category.title.trim().replace(/[^\w-]+/g, '-').replace(/^-+|-+$/g, '') || 'task';
+  const name = category.title.trim().replace(/[^\w-]+/g, '-').replace(/^-+|-+$/g, '') || 'project';
   link.href = url;
   link.download = `${name}.ics`;
   link.click();

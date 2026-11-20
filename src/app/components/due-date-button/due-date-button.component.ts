@@ -8,7 +8,7 @@ import { formatShortDate } from '../../utils/date.util';
 })
 export class DueDateButtonComponent {
   /** What the button is for, used for screen readers, e.g. "task" or "step 2". */
-  readonly label = input('task');
+  readonly label = input('project');
 
   /** Chosen date as yyyy-mm-dd, or an empty string when none is set. */
   readonly value = model('');

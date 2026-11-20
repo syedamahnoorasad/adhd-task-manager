@@ -28,6 +28,24 @@ export class ColorService {
   }
 
   /**
+   * The palette color used by the fewest of the given colors, the first one in palette order
+   * if several tie. Gives a new card a shade no other card has, until all 12 are in use.
+   */
+  getLeastUsedColor(usedHexes: string[]): PaletteColor {
+    const used = usedHexes.map((hex) => hex.toLowerCase());
+    let best = this.palette[0];
+    let bestCount = Infinity;
+    for (const color of this.palette) {
+      const count = used.filter((hex) => hex === color.hex.toLowerCase()).length;
+      if (count < bestCount) {
+        best = color;
+        bestCount = count;
+      }
+    }
+    return best;
+  }
+
+  /**
    * Background for a sub-card. Position 0 (top, highest priority) is already lighter
    * than the category color (MIN_LIGHTEN); each step down the list gets lighter still,
    * up to MAX_LIGHTEN at the bottom.

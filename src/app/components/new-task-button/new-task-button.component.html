@@ -1,12 +1,13 @@
 <button
   class="new-task-button"
+  [attr.data-tip]="isOpen() ? 'Close' : 'Create a new project'"
   type="button"
   [attr.aria-expanded]="isOpen()"
   aria-controls="new-task-panel"
   (click)="toggle()"
 >
   <span class="plus" aria-hidden="true">+</span>
-  ughh new task 😒
+  ughh new project 😒
 </button>
 
 @if (isOpen()) {
@@ -22,16 +23,16 @@
         class="title-field"
         type="text"
         placeholder="what is it now"
-        aria-label="task title"
+        aria-label="project title"
         autocomplete="off"
         [value]="title()"
         (input)="onTitleInput($event)"
         (blur)="onTitleBlur()"
       />
-      <app-due-date-button label="task" [(value)]="titleDueDate" />
+      <app-due-date-button label="project" [(value)]="titleDueDate" />
     </div>
 
-    <button class="break-button" type="button" (click)="addStep()">+ break task?</button>
+    <button class="break-button" type="button" data-tip="Add a smaller step to this project" data-tip-align="start" (click)="addStep()">+ break project?</button>
 
     @for (step of steps(); track step.id; let i = $index) {
       <div class="field-row step-row">
@@ -55,7 +56,7 @@
     }
 
     <div class="panel-footer">
-      <button class="save-button" type="submit" [disabled]="!title().trim()">save</button>
+      <button class="save-button" type="submit" data-tip="Save this project to the board" data-tip-align="end" [disabled]="!title().trim()">save</button>
     </div>
   </form>
 }

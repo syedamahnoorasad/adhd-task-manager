@@ -1,0 +1,58 @@
+:host {
+  /* Its own row at the top, right-aligned, so the title always sits below it and never underneath */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-bottom: 0.15rem;
+}
+
+.backup {
+  display: flex;
+  gap: 0.75rem;
+}
+
+/* Quiet, small, white-outlined: there when you need them, not competing with the board */
+.backup-button {
+  padding: 0.35rem 0.9rem;
+  border: 1.5px solid var(--color-pill-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-title);
+  font-family: var(--font-family);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.backup-button:hover {
+  background: var(--color-pill-background);
+  color: var(--color-pill-text);
+}
+
+.backup-button:focus-visible {
+  outline: 2px solid var(--color-title);
+  outline-offset: 3px;
+}
+
+.file-input {
+  display: none;
+}
+
+.backup-message {
+  /* sits in the row under the buttons (moving the page down a little while it shows), so it never covers the title */
+  max-width: 16rem;
+  margin: 0.4rem 0.4rem 0 0;
+  color: var(--color-title);
+  font-family: var(--font-family);
+  font-size: 0.85rem;
+  text-align: right;
+}
+
+.backup-message:empty {
+  display: none;
+}
+
+.backup-message.error {
+  font-weight: 700;
+}

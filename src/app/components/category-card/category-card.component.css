@@ -223,33 +223,6 @@
   cursor: not-allowed;
 }
 
-/* Hover / keyboard-focus tooltip, above the button */
-.calendar-button::after {
-  content: attr(data-tip);
-  position: absolute;
-  bottom: calc(100% + 0.5rem);
-  left: 50%;
-  padding: 0.2rem 0.55rem;
-  border: 1px solid var(--color-pill-border);
-  border-radius: 0.5rem;
-  background: var(--color-pill-background);
-  color: var(--color-pill-text);
-  font-family: var(--font-family);
-  font-size: 0.8rem;
-  font-weight: 600;
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
-  transform: translate(-50%, 2px);
-  transition: opacity 0.12s ease, transform 0.12s ease;
-}
-
-.calendar-button:hover::after,
-.calendar-button:focus-visible::after {
-  opacity: 1;
-  transform: translate(-50%, 0);
-}
-
 .calendar-plus-icon {
   width: 1.2rem;
   height: 1.2rem;

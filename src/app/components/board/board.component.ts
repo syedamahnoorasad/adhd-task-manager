@@ -63,7 +63,7 @@ export class BoardComponent {
       id: this.nextCategoryId++,
       title: draft.title,
       dueDate: draft.dueDate,
-      color: this.colors.getCategoryColor(this.categories().length).hex,
+      color: this.colors.getLeastUsedColor(this.categories().map((c) => c.color)).hex,
       subTasks: draft.steps.map((step) => ({
         id: this.nextSubTaskId++,
         text: step.text,
@@ -165,6 +165,35 @@ export class BoardComponent {
     } catch (error) {
       console.error('Could not save the board.', error);
     }
+  }
+
+  /** "restore board": the cards from a backup file replace everything on the board. */
+  replaceBoard(categories: Category[]): void {
+    this.nextCategoryId = Math.max(0, ...categories.map((c) => c.id)) + 1;
+    this.nextSubTaskId = Math.max(0, ...categories.flatMap((c) => c.subTasks.map((s) => s.id))) + 1;
+    // An explicit restore is allowed to write even if the first read failed.
+    this.loaded.set(true);
+    this.categories.set(categories);
+  }
+
+  /** "add to my board": the cards from a backup are added next to the ones already here. */
+  mergeBoard(incoming: Category[]): void {
+    // The backup's ids may clash with ids on this board, so every added card gets fresh ones.
+    // Colors are sorted out as well: a card keeps its color if no card here has it, otherwise
+    // it takes the shade the fewest cards use, so merged boards don't end up with look-alikes.
+    const usedColors = this.categories().map((c) => c.color);
+    const added = incoming.map((category) => {
+      const taken = usedColors.some((hex) => hex.toLowerCase() === category.color.toLowerCase());
+      const color = taken ? this.colors.getLeastUsedColor(usedColors).hex : category.color;
+      usedColors.push(color);
+      return {
+        ...category,
+        id: this.nextCategoryId++,
+        color,
+        subTasks: category.subTasks.map((subTask) => ({ ...subTask, id: this.nextSubTaskId++ })),
+      };
+    });
+    this.categories.update((categories) => [...categories, ...added]);
   }
 
   /** "i did it!" - the whole category card goes away. */

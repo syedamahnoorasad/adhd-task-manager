@@ -11,8 +11,8 @@
     </p>
 
     <div class="confirm-actions">
-      <button class="confirm-back" type="button" (click)="cancelled.emit()">i'll double check</button>
-      <button class="confirm-yes" type="button" (click)="confirmed.emit()">yes, i am done! 🎉</button>
+      <button class="confirm-back" type="button" data-tip="Go back, nothing is removed" data-tip-align="start" (click)="cancelled.emit()">i'll double check</button>
+      <button class="confirm-yes" type="button" data-tip="Remove this project from the board" data-tip-align="end" (click)="confirmed.emit()">yes, i am done! 🎉</button>
     </div>
   </div>
 </dialog>

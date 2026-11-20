@@ -49,6 +49,8 @@
   <footer class="card-footer">
     <button
       class="edit-button"
+      data-tip-align="start"
+      [attr.data-tip]="editing() ? 'Finish editing' : 'Edit this card'"
       type="button"
       [class.active]="editing()"
       [attr.aria-pressed]="editing()"
@@ -88,19 +90,19 @@
               <div class="calendar-row">
                 <span class="calendar-row-title">{{ event.title }}</span>
                 <span class="calendar-row-links">
-                  <a role="menuitem" [href]="event.google" target="_blank" rel="noopener" (click)="calendarOpen.set(false)">Google</a>
-                  <a role="menuitem" [href]="event.outlook" target="_blank" rel="noopener" (click)="calendarOpen.set(false)">Outlook</a>
+                  <a role="menuitem" data-tip="Add to Google Calendar" [href]="event.google" target="_blank" rel="noopener" (click)="calendarOpen.set(false)">Google</a>
+                  <a role="menuitem" data-tip="Add to Outlook Calendar" [href]="event.outlook" target="_blank" rel="noopener" (click)="calendarOpen.set(false)">Outlook</a>
                 </span>
               </div>
             }
-            <button class="calendar-file" type="button" role="menuitem" (click)="downloadCalendarFile()">
+            <button class="calendar-file" type="button" role="menuitem" data-tip="A file any calendar app can open, with reminders" (click)="downloadCalendarFile()">
               download all (.ics file)
             </button>
           </div>
         }
       </div>
 
-      <button class="done-button" type="button" (click)="confirming.set(true)">
+      <button class="done-button" type="button" data-tip="Finish this whole project" data-tip-align="end" (click)="confirming.set(true)">
         i did it!
         <svg class="tick-icon" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M4.5 12.5l5 5 10-11" />

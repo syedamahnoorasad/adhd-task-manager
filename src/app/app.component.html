@@ -1,4 +1,10 @@
 <main class="screen">
+  <app-backup-buttons
+    [categories]="board.categories()"
+    (restored)="board.replaceBoard($event)"
+    (merged)="board.mergeBoard($event)"
+  />
+
   <h1 class="screen-title">
     <span class="sparkle" aria-hidden="true">✨</span>
     {{ title }}

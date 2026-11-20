@@ -25,6 +25,8 @@
     @if (!editing()) {
       <button
         class="tick-button"
+        data-tip="Mark this step as done"
+        data-tip-align="end"
         type="button"
         [attr.aria-label]="'done: ' + subTask().text"
         (click)="completed.emit()"

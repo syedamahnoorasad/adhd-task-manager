@@ -1,5 +1,5 @@
 @if (!isOpen()) {
-  <button class="more-button" type="button" (click)="open()">+ there's more</button>
+  <button class="more-button" type="button" data-tip="Add another sub-task to this card" (click)="open()">+ there's more</button>
 } @else {
   <form class="more-form" (submit)="$event.preventDefault(); add()" (keydown.escape)="close()">
     <input
@@ -14,7 +14,7 @@
     />
     <div class="more-actions">
       <app-due-date-button label="new sub-task" [(value)]="dueDate" />
-      <button class="more-add" type="submit" [disabled]="!text().trim()">add</button>
+      <button class="more-add" type="submit" data-tip="Add this sub-task" data-tip-align="end" [disabled]="!text().trim()">add</button>
     </div>
   </form>
 }

@@ -1,0 +1,44 @@
+<div class="backup">
+  <button
+    class="backup-button"
+    type="button"
+    data-tip="Save the whole board to a file"
+    data-tip-pos="below"
+    data-tip-align="end"
+    (click)="backUp()"
+  >
+    back up board
+  </button>
+  <button
+    class="backup-button"
+    type="button"
+    data-tip="Add or replace cards from a backup file"
+    data-tip-pos="below"
+    data-tip-align="end"
+    (click)="chooseFile()"
+  >
+    restore board
+  </button>
+  <input
+    #fileInput
+    class="file-input"
+    type="file"
+    accept=".json,application/json"
+    tabindex="-1"
+    aria-hidden="true"
+    (change)="onFileChosen($event)"
+  />
+</div>
+
+<p class="backup-message" role="status" [class.error]="messageIsError()">{{ message() }}</p>
+
+@if (pending(); as cards) {
+  <app-confirm-restore-dialog
+    [count]="cards.length"
+    [currentCount]="categories().length"
+    [newCount]="newCards().length"
+    (cancelled)="pending.set(null)"
+    (merged)="confirmMerge()"
+    (replaced)="confirmRestore()"
+  />
+}

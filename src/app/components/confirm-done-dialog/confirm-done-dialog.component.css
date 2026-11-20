@@ -5,6 +5,7 @@
   border-radius: 1rem;
   background: var(--color-background);
   color: var(--color-title);
+  overflow: visible; /* lets the button tooltips show above the buttons */
   animation: confirm-in 0.15s ease-out;
 }
 

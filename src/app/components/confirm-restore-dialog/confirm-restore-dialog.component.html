@@ -1,0 +1,47 @@
+<dialog
+  #dialog
+  class="confirm"
+  aria-labelledby="confirm-restore-message"
+  (cancel)="onEscape($event)"
+  (click)="onDialogClick($event)"
+>
+  <div class="confirm-body">
+    <p id="confirm-restore-message" class="confirm-message">what should i do with this backup? 🤔</p>
+    <p class="confirm-detail">
+      the backup file has {{ count() }} {{ count() === 1 ? 'card' : 'cards' }}.
+      @if (currentCount() === 0) {
+        your board has no cards right now.
+      } @else {
+        your board has {{ currentCount() }} {{ currentCount() === 1 ? 'card' : 'cards' }} right now.
+      }
+      @if (currentCount() > 0 && newCount() < count()) {
+        {{ count() - newCount() }} of the backup's cards {{ count() - newCount() === 1 ? 'is' : 'are' }} already on your board, so
+        adding skips {{ count() - newCount() === 1 ? 'it' : 'them' }}.
+      }
+    </p>
+
+    <div class="confirm-actions">
+      <button class="confirm-back" type="button" data-tip="Leave the board as it is" data-tip-align="start" (click)="cancelled.emit()">
+        cancel
+      </button>
+      <button
+        class="confirm-back"
+        type="button"
+        data-tip="Throw away the board and use only the backup"
+        (click)="replaced.emit()"
+      >
+        replace my board
+      </button>
+      <button
+        class="confirm-yes"
+        type="button"
+        data-tip-align="end"
+        [attr.data-tip]="newCount() ? 'Keep my cards and add the backup\'s new ones' : 'Nothing new to add'"
+        [disabled]="newCount() === 0"
+        (click)="merged.emit()"
+      >
+        add to my board
+      </button>
+    </div>
+  </div>
+</dialog>

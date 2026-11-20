@@ -38,6 +38,22 @@ export class IndexedDbStorageService extends StorageService {
     });
   }
 
+  /**
+   * Asks the browser to treat the board as permanent, so it won't clear it by itself when the disk
+   * is low or the site hasn't been visited for a while. The browser decides (Chrome and Safari
+   * usually decide quietly, Firefox asks). This never blocks saving, and it can't stop you
+   * clearing the site's data by hand.
+   */
+  private async requestPersistence(): Promise<void> {
+    try {
+      if (navigator.storage?.persist && !(await navigator.storage.persisted())) {
+        await navigator.storage.persist();
+      }
+    } catch {
+      // Not supported here; the board is still saved as before.
+    }
+  }
+
   private open(): Promise<IDBDatabase> {
     this.dbPromise ??= new Promise<IDBDatabase>((resolve, reject) => {
       const request = indexedDB.open(DB_NAME, DB_VERSION);
@@ -53,6 +69,7 @@ export class IndexedDbStorageService extends StorageService {
           this.dbPromise = null;
         };
         resolve(db);
+        void this.requestPersistence();
       };
       request.onerror = () => {
         this.dbPromise = null;

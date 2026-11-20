@@ -2,6 +2,7 @@
   class="due-button"
   type="button"
   data-tip="due when"
+  data-tip-align="end"
   [attr.aria-label]="'due when: ' + label() + (shortDate() ? ', currently ' + shortDate() : '')"
   (click)="openCalendar()"
 >
